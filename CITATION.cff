@@ -6,21 +6,19 @@ type: software
 authors:
   - given-names: Ikailo John
     family-names: Sessford
+    orcid: "https://orcid.org/0009-0002-0150-4027"
     email: john@ikailo.com
     affiliation: Ikailo Inc.
 repository-code: "https://github.com/Agience/entroptics-mesh"
 url: "https://agience.ai"
 license: AGPL-3.0-only
-version: 0.1.1
-date-released: "2026-11-09"
+version: 0.1.2
+date-released: "2026-12-15"
 doi: "10.5281/zenodo.24068201"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24068201"
-    description: "Concept DOI (all versions)"
-  - type: doi
-    value: "10.5281/zenodo.24070676"
-    description: "Version DOI - v0.1.1"
+    description: "Concept DOI: all versions"
 keywords:
   - mesh networking
   - software-defined radio
@@ -28,7 +26,7 @@ keywords:
   - decode-and-forward
   - reply-free
   - parameter-free
-  - entroptics
+  - Entroptics
 references:
   - type: software
     title: "Entroptics"

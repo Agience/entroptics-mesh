@@ -1,0 +1,40 @@
+{
+  "title": "Entroptics-Mesh: a reply-free radio mesh over a keyed-aperture physical layer",
+  "description": "A one-way, parameter-free radio mesh over the entroptics-rf physical layer: no acks, no handshakes and nothing pre-shared. Reliability is forward (convolutional FEC inside a packet, fountain coding across packets, decode-and-forward relaying over more than one path), every transmission parameter is measured by the receiver, and IP traffic is carried to an anycast gateway. Encryption, frequency agility and interference handling are pluggable providers. Includes the paper, the implementation, an emulated air for multi-node scenarios, and the scenario results.",
+  "upload_type": "software",
+  "license": "AGPL-3.0-only",
+  "creators": [
+    {
+      "name": "Sessford, Ikailo John",
+      "affiliation": "Ikailo Inc.",
+      "orcid": "0009-0002-0150-4027"
+    }
+  ],
+  "keywords": [
+    "mesh networking",
+    "software-defined radio",
+    "fountain codes",
+    "decode-and-forward",
+    "reply-free",
+    "parameter-free",
+    "Entroptics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Agience/entroptics-mesh",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.21273400",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24068189",
+      "relation": "requires",
+      "scheme": "doi"
+    }
+  ],
+  "version": "0.1.2"
+}

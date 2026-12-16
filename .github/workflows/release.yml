@@ -1,0 +1,53 @@
+name: release
+
+# Pushing a version tag is the whole release action. This turns that tag into a GitHub release,
+# then makes its Zenodo version with the paper as its own file (the zenodo job), and `publish.yml`
+# uploads to PyPI from the same tag push.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write            # creating a release writes to the repository
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The tag names the version, so pyproject, CITATION.cff and .zenodo.json must agree with it,
+      # or PyPI, the release and Zenodo would each carry a different number.
+      - name: The tag, pyproject, CITATION.cff and .zenodo.json must name one version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          proj=$(grep -m1 '^version = ' pyproject.toml | cut -d'"' -f2)
+          cite=$(grep -m1 '^version: ' CITATION.cff | awk '{print $2}')
+          zeno=$(python -c "import json;print(json.load(open('.zenodo.json'))['version'])")
+          echo "tag=$tag pyproject=$proj citation=$cite zenodo=$zeno"
+          for got in "$proj" "$cite" "$zeno"; do
+            if [ "$got" != "$tag" ]; then
+              echo "::error::tag $tag does not match $got"
+              exit 1
+            fi
+          done
+
+      # Idempotent: re-running the workflow on an existing release is a no-op.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "release $GITHUB_REF_NAME already exists"
+          else
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes ""
+          fi
+
+  zenodo:
+    needs: release
+    uses: Agience/entroptics/.github/workflows/zenodo.yml@main
+    with:
+      tag: ${{ github.ref_name }}
+      pdf: research/PAPER.pdf
+    secrets: inherit
